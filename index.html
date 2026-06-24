@@ -1,450 +1,1387 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Universidades Aliadas</title>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conoce tus Derechos - Soluciones Jurídicas Empresariales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    html, body {
-      height: 100vh;
-      width: 100%;
-      overflow: hidden;
-      background: #ffffff;
-    }
+        :root {
+            --primary-color: #0891b2;
+            --accent-color: #4b5563;
+            --white: #ffffff;
+            --light-gray: #f9fafb;
+            --text-gray: #4b5563;
+            --dark-gray: #374151;
+        }
 
-    body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      background: #ffffff;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    /* ── Título ── */
-    .section-title {
-      text-align: center;
-      padding: 0 1rem 0.6rem;
-      flex-shrink: 0;
-    }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-gray);
+            overflow-x: hidden;
+        }
 
-    .section-title h2 {
-      font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.3rem, 3vw, 2rem);
-      font-weight: 700;
-      color: #1a2a3a;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-    }
+        body.no-scroll {
+            overflow: hidden;
+        }
 
-    .section-title .title-line {
-      display: block;
-      width: 48px;
-      height: 3px;
-      background: linear-gradient(90deg, #1a2a3a, #4a7ab5);
-      border-radius: 2px;
-      margin: 0.5rem auto 0;
-    }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
 
-    /* ── Carruseles ── */
-    .carousels-group {
-      display: flex;
-      flex-direction: column;
-      gap: 14vh;
-    }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-    .carousel-wrapper {
-      height: 38vh;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      position: relative;
-      background: #ffffff;
-      touch-action: pan-y;
-      cursor: grab;
-    }
+        /* ===== HEADER ===== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
 
-    .carousel-wrapper.dragging {
-      cursor: grabbing;
-    }
+        nav.container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 20px;
+            min-height: 64px;
+        }
 
-    /* Línea divisoria mejorada */
-    .carousel-wrapper::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 12%; 
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.22) 20%, rgba(0,0,0,0.22) 80%, transparent);
-      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.35);
-      pointer-events: none;
-      z-index: 5;
-      transition: all 0.2s ease;
-    }
-    
-    @media (min-width: 1025px) {
-      .carousel-wrapper:first-child {
-        margin-bottom: 1.5rem;
-        padding-bottom: 1rem;
-      }
-      .carousel-wrapper:first-child::after {
-        bottom: -0.5rem;
-        box-shadow: 0 16px 32px -10px rgba(0,0,0,0.4);
-      }
-      .carousel-wrapper {
-        height: 38vh;
-      }
-    }
+        .logo {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
 
-    .carousel-wrapper:last-child::after { 
-      display: none; 
-    }
+        .logo i {
+            font-size: 1.4rem;
+            margin: 0 6px;
+            color: #7dd3fc;
+            transition: transform 0.3s ease;
+        }
 
-    .scene {
-      width: 100%;
-      max-width: 1400px;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      perspective: 40em;
-    }
+        .logo:hover i {
+            transform: scale(1.1);
+        }
 
-    .a3d {
-      display: grid;
-      place-self: center;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      will-change: transform;
-      grid-area: 1 / 1;
-    }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
 
-    .card {
-      --w: 14em;
-      --ba: 1turn / var(--n);
-      grid-area: 1 / 1;
-      width: var(--w);
-      aspect-ratio: 2 / 3;
-      border-radius: 1.2em;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      box-shadow:
-        0 35px 55px -20px rgba(0,0,0,0.6),
-        0 15px 30px -12px rgba(0,0,0,0.5),
-        0 0 0 1px rgba(255,255,255,0.95),
-        0 0 0 3px rgba(0,0,0,0.12),
-        inset 0 2px 4px rgba(255,255,255,0.3);
-      transition: filter 0.25s ease, transform 0.25s cubic-bezier(0.2,0.9,0.4,1.1);
-      cursor: pointer;
-      will-change: transform;
-      overflow: hidden;
-      background: #fff;
-      transform-style: flat;
-      -webkit-transform-style: flat;
-      transform:
-        rotatey(calc(var(--i) * var(--ba)))
-        translatez(calc(-1 * (0.5 * var(--w) + 0.5em) / tan(0.5 * var(--ba))));
-      position: relative;
-    }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+            white-space: nowrap;
+        }
 
-    .card img {
-      position: absolute;
-      top: -8%;
-      left: -15%;
-      width: 130%;
-      height: 116%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      border-radius: 0;
-    }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
 
-    @media (hover: hover) {
-      .card:hover {
-        filter: brightness(1.05) contrast(1.05);
-        transform:
-          rotatey(calc(var(--i) * var(--ba)))
-          translatez(calc(-1 * (0.5 * var(--w) + 0.5em) / tan(0.5 * var(--ba))))
-          scale(1.08);
-        z-index: 100;
-        box-shadow:
-          0 45px 70px -22px rgba(0,0,0,0.75),
-          0 20px 35px -15px rgba(0,0,0,0.6),
-          0 0 0 2px rgba(255,255,255,1),
-          0 0 0 5px rgba(56,189,248,0.4);
-      }
-    }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
 
-    @media (prefers-reduced-motion: reduce) {
-      .a3d { transition: transform 0.5s ease; }
-    }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
 
-    /* ═══════ DESKTOP ══════ */
-    @media (min-width: 1025px) {
-      .carousels-group {
-        gap: 10vh;
-      }
-      
-      .carousel-wrapper:first-child {
-        margin-bottom: 0.8rem;
-        padding-bottom: 0.6rem;
-      }
-      
-      .card {
-        --w: 13.8em;
-        aspect-ratio: 4 / 5;
-        border-radius: 0.9em;
-      }
-      
-      .card img {
-        top: -10%;
-        left: -12%;
-        width: 124%;
-        height: 114%;
-      }
-      
-      .card {
-        box-shadow:
-          0 40px 60px -22px rgba(0,0,0,0.65),
-          0 18px 32px -14px rgba(0,0,0,0.55),
-          0 0 0 1px rgba(255,255,255,0.95),
-          0 0 0 3px rgba(0,0,0,0.15),
-          inset 0 2px 5px rgba(255,255,255,0.35);
-      }
-    }
+        .header-social-icons {
+            display: flex;
+            gap: 0.6rem;
+            margin-left: 1.5rem;
+            flex-shrink: 0;
+        }
 
-    @media (min-width: 1440px) {
-      .card {
-        --w: 14.2em;
-        aspect-ratio: 5 / 6;
-      }
-    }
+        .header-social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(8, 145, 178, 0.1);
+            border-radius: 50%;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
 
-    /* ═══════ MOBILE ══════ */
-    @media (max-width: 800px) {
-      .section-title h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); }
-      .carousels-group { gap: 0; }
-      .carousel-wrapper { height: 36vh; }
-      .carousel-wrapper:first-child::after {
-        bottom: 0;
-        box-shadow: 0 12px 28px -8px rgba(0,0,0,0.35);
-      }
-      .card  { --w: 14.5em; aspect-ratio: 2 / 3; }
-      .scene { perspective: 34em; }
-    }
+        .header-social-icons a:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
 
-    @media (max-width: 600px) {
-      .carousels-group { gap: 0; }
-      .carousel-wrapper { height: 34vh; }
-      .card  { --w: 14em; }
-      .scene { perspective: 30em; }
-    }
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 24px;
+            position: relative;
+            z-index: 1001;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            padding: 0;
+        }
 
-    @media (max-width: 480px) {
-      .carousels-group { gap: 0; }
-      .carousel-wrapper { height: 32vh; }
-      .card  { --w: 13em; }
-      .scene { perspective: 26em; }
-    }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            left: 0;
+            transition: 0.25s ease-in-out;
+        }
 
-    @media (max-width: 360px) {
-      .carousels-group { gap: 0; }
-      .carousel-wrapper { height: 30vh; }
-      .card  { --w: 11.5em; }
-      .scene { perspective: 22em; }
-    }
-  </style>
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2),
+        .hamburger span:nth-child(3) { top: 10px; }
+        .hamburger span:nth-child(4) { top: 20px; }
+
+        .hamburger.open span:nth-child(1),
+        .hamburger.open span:nth-child(4) { opacity: 0; width: 0; }
+        .hamburger.open span:nth-child(2) { transform: rotate(45deg); }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg); }
+
+        /* ===== MOBILE MENU ===== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.15);
+            padding: 80px 30px 30px;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .mobile-menu .nav-links li {
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .mobile-menu .nav-links a {
+            display: block;
+            font-size: 1.1rem;
+            padding: 1rem 0;
+            color: var(--text-gray);
+        }
+
+        .mobile-menu .nav-links a::after {
+            display: none;
+        }
+
+        .mobile-menu-social {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .mobile-menu-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(8, 145, 178, 0.1);
+            border-radius: 50%;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-social a:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* ===== CTA BUTTON ===== */
+        .cta-button {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(8, 145, 178, 0.8), rgba(75, 85, 99, 0.7)),
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 140px 0 80px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .cta-button {
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 70px 0;
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.6rem, 3vw, 2.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+
+        /* ===== SERVICES GRID ===== */
+        .services {
+            padding: 70px 0;
+            background: var(--light-gray);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: clamp(1.6rem, 3vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* ===== SERVICES CAROUSEL ===== */
+        .services-carousel {
+            padding: 70px 0;
+            background: var(--white);
+        }
+
+        .services-carousel h2 {
+            text-align: center;
+            font-size: clamp(1.6rem, 3vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .services-carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .services-carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .service-carousel-slide {
+            min-width: 100%;
+            position: relative;
+            height: clamp(320px, 50vw, 500px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .service-carousel-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 1.5rem;
+            background: rgba(8, 145, 178, 0.9);
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 1rem;
+        }
+
+        .service-carousel-content h3 {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 0.75rem;
+            color: var(--white);
+        }
+
+        .service-carousel-content p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            line-height: 1.6;
+        }
+
+        .services-carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .services-carousel-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .services-carousel-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .carousel-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(8, 145, 178, 0.85);
+            color: var(--white);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-arrows:hover {
+            background: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev { left: 12px; }
+        .carousel-next { right: 12px; }
+
+        /* ===== STATS ===== */
+        .stats {
+            padding: 70px 0;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 70px 0;
+            background: var(--light-gray);
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: clamp(1.6rem, 3vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .carousel-slide p {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .carousel-slide .client-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-gray);
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: none;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary-color);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 70px 0;
+            background: var(--light-gray);
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: clamp(1.4rem, 3vw, 2.5rem);
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            padding: 0 10px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 0.75rem;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            width: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.3s ease;
+            color: var(--text-gray);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 0;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4b5563;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE — TABLET ===== */
+        @media (max-width: 992px) {
+            .nav-links,
+            .header-social-icons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        /* ===== RESPONSIVE — MOBILE ===== */
+        @media (max-width: 768px) {
+            /* Header */
+            nav.container {
+                padding: 0.7rem 16px;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 110px 0 60px;
+                background-attachment: scroll; /* fixed causes issues on iOS */
+            }
+
+            .hero .container {
+                padding: 0 16px;
+            }
+
+            /* About */
+            .about {
+                padding: 50px 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                order: -1; /* Image first on mobile */
+            }
+
+            .about-text .cta-button {
+                display: block;
+                text-align: center;
+            }
+
+            /* Services grid */
+            .services {
+                padding: 50px 0;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            /* Services carousel */
+            .services-carousel {
+                padding: 50px 0;
+            }
+
+            .carousel-arrows {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+
+            .carousel-prev { left: 8px; }
+            .carousel-next { right: 8px; }
+
+            /* Stats */
+            .stats {
+                padding: 50px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            /* Testimonials */
+            .testimonials {
+                padding: 50px 0;
+            }
+
+            .carousel-slide {
+                padding: 2rem 1.25rem;
+            }
+
+            /* Contact */
+            .contact {
+                padding: 50px 0;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* ===== RESPONSIVE — SMALL MOBILE ===== */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.15rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .service-carousel-content {
+                padding: 1.2rem;
+                margin: 0 0.5rem;
+            }
+
+            .cta-button {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Título de sección -->
-  <div class="section-title">
-    <h2>Instituciones Aliadas</h2>
-    <span class="title-line"></span>
-  </div>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <span>Guia</span>
+                <i class="fas fa-balance-scale"></i>
+                <span>Legal</span>
+            </div>
 
-  <div class="carousels-group">
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#servicios-carousel">Especialidades</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
 
-    <!-- Primer carrusel -->
-    <div class="carousel-wrapper" data-direction="reverse">
-      <div class="scene">
-        <div class="a3d" style="--n: 20;">
-          <div class="card" style="--i: 0"><img src="logo/1.png"  alt="Img 1"  loading="lazy"></div>
-          <div class="card" style="--i: 1"><img src="logo/2.png"  alt="Img 2"  loading="lazy"></div>
-          <div class="card" style="--i: 2"><img src="logo/3.png"  alt="Img 3"  loading="lazy"></div>
-          <div class="card" style="--i: 3"><img src="logo/4.png"  alt="Img 4"  loading="lazy"></div>
-          <div class="card" style="--i: 4"><img src="logo/5.png"  alt="Img 5"  loading="lazy"></div>
-          <div class="card" style="--i: 5"><img src="logo/6.png"  alt="Img 6"  loading="lazy"></div>
-          <div class="card" style="--i: 6"><img src="logo/7.png"  alt="Img 7"  loading="lazy"></div>
-          <div class="card" style="--i: 7"><img src="logo/8.png"  alt="Img 8"  loading="lazy"></div>
-          <div class="card" style="--i: 8"><img src="logo/9.png"  alt="Img 9"  loading="lazy"></div>
-          <div class="card" style="--i: 9"><img src="logo/10.png" alt="Img 10" loading="lazy"></div>
-          <div class="card" style="--i: 10"><img src="logo/11.png"  alt="Img 11"  loading="lazy"></div>
-          <div class="card" style="--i: 11"><img src="logo/12.png" alt="Img 12" loading="lazy"></div>
-          <div class="card" style="--i: 12"><img src="logo/13.png" alt="Img 13" loading="lazy"></div>
-          <div class="card" style="--i: 13"><img src="logo/14.png" alt="Img 14" loading="lazy"></div>
-          <div class="card" style="--i: 14"><img src="logo/15.png" alt="Img 15" loading="lazy"></div>
-          <div class="card" style="--i: 15"><img src="logo/16.png" alt="Img 16" loading="lazy"></div>
-          <div class="card" style="--i: 16"><img src="logo/17.png" alt="Img 17" loading="lazy"></div>
-          <div class="card" style="--i: 17"><img src="logo/18.png" alt="Img 18" loading="lazy"></div>
-          <div class="card" style="--i: 18"><img src="logo/19.png" alt="Img 19" loading="lazy"></div>
-          <div class="card" style="--i: 19"><img src="logo/20.png" alt="Img 20" loading="lazy"></div>
+            <div class="header-social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="nav-links">
+            <li><a href="#inicio"           onclick="closeMobileMenu()">Inicio</a></li>
+            <li><a href="#nosotros"         onclick="closeMobileMenu()">Nosotros</a></li>
+            <li><a href="#servicios"        onclick="closeMobileMenu()">Servicios</a></li>
+            <li><a href="#servicios-carousel" onclick="closeMobileMenu()">Especialidades</a></li>
+            <li><a href="#testimonios"      onclick="closeMobileMenu()">Testimonios</a></li>
+            <li><a href="#contacto"         onclick="closeMobileMenu()">Contacto</a></li>
+        </ul>
+        <div class="mobile-menu-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
-      </div>
     </div>
 
-    <!-- Segundo carrusel -->
-    <div class="carousel-wrapper" data-direction="normal">
-      <div class="scene">
-        <div class="a3d" style="--n: 21;">
-          <div class="card" style="--i: 0"><img src="logo/21.png" alt="Img 21" loading="lazy"></div>
-          <div class="card" style="--i: 1"><img src="logo/22.png" alt="Img 22" loading="lazy"></div>
-          <div class="card" style="--i: 2"><img src="logo/23.png" alt="Img 23" loading="lazy"></div>
-          <div class="card" style="--i: 3"><img src="logo/24.png" alt="Img 24" loading="lazy"></div>
-          <div class="card" style="--i: 4"><img src="logo/25.png" alt="Img 25" loading="lazy"></div>
-          <div class="card" style="--i: 5"><img src="logo/26.png" alt="Img 26" loading="lazy"></div>
-          <div class="card" style="--i: 6"><img src="logo/27.png" alt="Img 27" loading="lazy"></div>
-          <div class="card" style="--i: 7"><img src="logo/28.png" alt="Img 28" loading="lazy"></div>
-          <div class="card" style="--i: 8"><img src="logo/29.png" alt="Img 29" loading="lazy"></div>
-          <div class="card" style="--i: 9"><img src="logo/30.png" alt="Img 30" loading="lazy"></div>
-          <div class="card" style="--i: 10"><img src="logo/31.png" alt="Img 31" loading="lazy"></div>
-          <div class="card" style="--i: 11"><img src="logo/32.png" alt="Img 32" loading="lazy"></div>
-          <div class="card" style="--i: 12"><img src="logo/33.png" alt="Img 33" loading="lazy"></div>
-          <div class="card" style="--i: 13"><img src="logo/34.png" alt="Img 34" loading="lazy"></div>
-          <div class="card" style="--i: 14"><img src="logo/35.png" alt="Img 35" loading="lazy"></div>
-          <div class="card" style="--i: 15"><img src="logo/36.png" alt="Img 36" loading="lazy"></div>
-          <div class="card" style="--i: 16"><img src="logo/37.png" alt="Img 37" loading="lazy"></div>
-          <div class="card" style="--i: 17"><img src="logo/38.png" alt="Img 38" loading="lazy"></div>
-          <div class="card" style="--i: 18"><img src="logo/39.png" alt="Img 39" loading="lazy"></div>
-          <div class="card" style="--i: 19"><img src="logo/40.png"  alt="40"  loading="lazy"></div>
-          <div class="card" style="--i: 20"><img src="logo/41.png"  alt="Img 41"  loading="lazy"></div>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Transformando Soluciones Legales</h1>
+            <p>Conoce tus derechos vía online</p>
+            <a href="#contacto" class="cta-button">Comienza Hoy</a>
         </div>
-      </div>
-    </div>
+    </section>
 
-  </div>
+    <!-- About -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2>Información en derecho</h2>
+                    <p>En conoce tus derechos, encontrarás información básica y documentos legales, para orientarte acerca de tus derechos y conocimiento jurídico.</p>
+                    <p>El conocimiento de la ley es la mejor herramienta para la justicia cotidiana. Este espacio es tu primer paso hacia la seguridad jurídica personal y familiar.</p>
+                    <a href="#servicios" class="cta-button">Conoce Nuestros Servicios</a>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="derecho.jpg" alt="Imagen de derecho" onerror="this.src='https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const isMobile = window.matchMedia('(max-width: 800px)').matches;
-      
-      // Configuración de velocidad y sensibilidad
-      // Móvil: más rápido y más sensible al arrastre
-      const baseSpeed = isMobile ? 18 : 34; // segundos para vuelta completa (menor = más rápido)
-      const sensitivity = isMobile ? 0.5 : 0.3; // grados por pixel
-      const friction = 0.95; // fricción para el momentum
-      const minVelocity = 0.1; // velocidad mínima para seguir animando
+    <!-- Services Grid -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="fade-in">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fas fa-building"></i>
+                    <h3>Derecho Corporativo</h3>
+                    <p>Constitución de empresas, fusiones, adquisiciones y reestructuraciones corporativas con el más alto nivel de profesionalismo.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Propiedad Intelectual</h3>
+                    <p>Protección de marcas, patentes, derechos de autor y secretos comerciales para salvaguardar tus activos intangibles.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Negociación de Contratos</h3>
+                    <p>Redacción, revisión y negociación de contratos comerciales que protejan tus intereses empresariales.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-gavel"></i>
+                    <h3>Soporte en Litigios</h3>
+                    <p>Representación legal experta en disputas comerciales, laborales y civiles con resultados exitosos.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cumplimiento Regulatorio</h3>
+                    <p>Asesoría en normativas sectoriales, protección de datos y compliance empresarial integral.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-users"></i>
+                    <h3>Derecho Laboral</h3>
+                    <p>Gestión de relaciones laborales, contratos de trabajo y resolución de conflictos empleador-empleado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-      const wrappers = document.querySelectorAll('.carousel-wrapper');
+    <!-- Services Carousel -->
+    <section id="servicios-carousel" class="services-carousel">
+        <div class="container">
+            <h2 class="fade-in">Nuestras Especialidades Legales</h2>
+            <div class="services-carousel-container">
+                <div class="services-carousel-track" id="servicesCarousel">
+                    <div class="service-carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Derecho Corporativo">
+                        <div class="service-carousel-content">
+                            <h3>Derecho Corporativo</h3>
+                            <p>Especialistas en constitución de empresas, fusiones y adquisiciones. Brindamos asesoría integral para el crecimiento y reestructuración de tu negocio con estrategias legales innovadoras.</p>
+                        </div>
+                    </div>
+                    <div class="service-carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Contratos Comerciales">
+                        <div class="service-carousel-content">
+                            <h3>Contratos Comerciales</h3>
+                            <p>Redacción y negociación de contratos que protejan tus intereses. Desde acuerdos comerciales hasta alianzas estratégicas, aseguramos términos favorables para tu empresa.</p>
+                        </div>
+                    </div>
+                    <div class="service-carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Propiedad Intelectual">
+                        <div class="service-carousel-content">
+                            <h3>Propiedad Intelectual</h3>
+                            <p>Protección integral de marcas, patentes y derechos de autor. Salvaguardamos tus activos intangibles y defendemos tu propiedad intelectual en el mercado global.</p>
+                        </div>
+                    </div>
+                    <div class="service-carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Litigios Comerciales">
+                        <div class="service-carousel-content">
+                            <h3>Litigios Comerciales</h3>
+                            <p>Representación experta en disputas comerciales y civiles. Nuestro equipo de litigantes experimentados defiende tus intereses con estrategias legales efectivas.</p>
+                        </div>
+                    </div>
+                    <div class="service-carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Compliance Regulatorio">
+                        <div class="service-carousel-content">
+                            <h3>Compliance Regulatorio</h3>
+                            <p>Asesoría en cumplimiento normativo y protección de datos. Mantenemos tu empresa actualizada con las regulaciones vigentes y minimizamos riesgos legales.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-arrows carousel-prev" onclick="prevServicesSlide()" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-arrows carousel-next" onclick="nextServicesSlide()" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="services-carousel-nav">
+                <span class="services-carousel-dot active" data-slide="0"></span>
+                <span class="services-carousel-dot" data-slide="1"></span>
+                <span class="services-carousel-dot" data-slide="2"></span>
+                <span class="services-carousel-dot" data-slide="3"></span>
+                <span class="services-carousel-dot" data-slide="4"></span>
+            </div>
+        </div>
+    </section>
 
-      wrappers.forEach(wrapper => {
-        const a3d = wrapper.querySelector('.a3d');
-        const direction = wrapper.dataset.direction === 'reverse' ? -1 : 1;
-        
-        let angle = 0;
-        let velocity = direction * (360 / baseSpeed); // velocidad base en grados/segundo
-        let isDragging = false;
-        let lastX = 0;
-        let lastTime = 0;
-        let dragVelocity = 0;
-        let animationId = null;
-        let lastFrameTime = 0;
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <h3>500+</h3>
+                    <p>Casos Exitosos</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>15+</h3>
+                    <p>Años de Experiencia</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>98%</h3>
+                    <p>Satisfacción del Cliente</p>
+                </div>
+                <div class="stat-item fade-in">
+                    <h3>24/7</h3>
+                    <p>Soporte Disponible</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // Función de animación principal
-        function animate(timestamp) {
-          if (!lastFrameTime) lastFrameTime = timestamp;
-          const delta = (timestamp - lastFrameTime) / 1000; // en segundos
-          lastFrameTime = timestamp;
+    <!-- Testimonials -->
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <h2 class="fade-in">Lo que Dicen Nuestros Clientes</h2>
+            <div class="carousel-container">
+                <div class="carousel" id="testimonialCarousel">
+                    <div class="carousel-slide">
+                        <p>"La experiencia y orientación proporcionada fueron invaluables para nuestra startup. Su enfoque profesional nos ayudó a evitar costosos errores legales."</p>
+                        <div class="client-name">— María González, CEO TechStart</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <p>"Un socio confiable en asuntos legales. Su equipo siempre está disponible y proporciona soluciones prácticas a problemas complejos."</p>
+                        <div class="client-name">— Carlos Rodríguez, Director Comercial</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <p>"Servicio profesional y receptivo. Nos ayudaron a expandir nuestro negocio internacionalmente con total confianza legal."</p>
+                        <div class="client-name">— Ana Martínez, Fundadora ExportPlus</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <p>"Excelente asesoría en propiedad intelectual. Protegieron nuestras innovaciones y nos dieron la tranquilidad que necesitábamos."</p>
+                        <div class="client-name">— Roberto Silva, CTO InnovaTech</div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <span class="carousel-dot active" data-slide="0"></span>
+                <span class="carousel-dot" data-slide="1"></span>
+                <span class="carousel-dot" data-slide="2"></span>
+                <span class="carousel-dot" data-slide="3"></span>
+            </div>
+        </div>
+    </section>
 
-          if (!isDragging) {
-            // Aplicar fricción al velocity si hay momentum
-            if (Math.abs(dragVelocity) > minVelocity) {
-              angle += dragVelocity * delta;
-              dragVelocity *= Math.pow(friction, delta * 60);
-            } else {
-              // Volver a la velocidad base gradualmente
-              velocity += (direction * (360 / baseSpeed) - velocity) * 0.02;
-              angle += velocity * delta;
+    <!-- Contact -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="fade-in">¿Listo para Discutir tus Necesidades Legales?</h2>
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Av. Bolivar / Urb los Proceres<br>Ciudad Bolívar - 8001</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+58 412 874 3754</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Paola Fernanda Barragán</span>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" name="empresa">
+                        </div>
+                        <div class="form-group">
+                            <label for="servicio">Servicio de Interés</label>
+                            <select id="servicio" name="servicio">
+                                <option value="">Selecciona un servicio</option>
+                                <option value="corporativo">Derecho Corporativo</option>
+                                <option value="propiedad">Propiedad Intelectual</option>
+                                <option value="contratos">Negociación de Contratos</option>
+                                <option value="litigios">Soporte en Litigios</option>
+                                <option value="compliance">Cumplimiento Regulatorio</option>
+                                <option value="laboral">Derecho Laboral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Describe brevemente tu consulta legal..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Enviar Consulta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LegalPro</h3>
+                    <p>Tu socio confiable en soluciones legales empresariales. Transformamos desafíos legales en oportunidades de crecimiento.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Servicios</h3>
+                    <a href="#servicios">Derecho Corporativo</a>
+                    <a href="#servicios">Propiedad Intelectual</a>
+                    <a href="#servicios">Contratos</a>
+                    <a href="#servicios">Litigios</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Empresa</h3>
+                    <a href="#nosotros">Nosotros</a>
+                    <a href="#testimonios">Testimonios</a>
+                    <a href="#contacto">Contacto</a>
+                    <a href="#">Casos de Éxito</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Aviso Legal</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LegalPro. Todos los derechos reservados. | Diseñado para el éxito empresarial.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── Mobile Menu ──
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay    = document.getElementById('overlay');
+
+        hamburger.addEventListener('click', function () {
+            this.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('no-scroll');
+        });
+
+        function closeMobileMenu() {
+            hamburger.classList.remove('open');
+            mobileMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+        }
+
+        overlay.addEventListener('click', closeMobileMenu);
+
+        // ── Scroll Animations ──
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        function checkScroll() {
+            fadeElements.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll, { passive: true });
+        window.addEventListener('load', checkScroll);
+
+        // ── Services Carousel ──
+        let currentServicesSlide = 0;
+        const servicesSlides = document.querySelectorAll('.service-carousel-slide');
+        const servicesDots   = document.querySelectorAll('.services-carousel-dot');
+        const servicesTrack  = document.getElementById('servicesCarousel');
+
+        function updateServicesCarousel() {
+            servicesTrack.style.transform = `translateX(-${currentServicesSlide * 100}%)`;
+            servicesDots.forEach((dot, i) => dot.classList.toggle('active', i === currentServicesSlide));
+        }
+
+        function nextServicesSlide() {
+            currentServicesSlide = (currentServicesSlide + 1) % servicesSlides.length;
+            updateServicesCarousel();
+        }
+
+        function prevServicesSlide() {
+            currentServicesSlide = (currentServicesSlide - 1 + servicesSlides.length) % servicesSlides.length;
+            updateServicesCarousel();
+        }
+
+        servicesDots.forEach(dot => {
+            dot.addEventListener('click', function () {
+                currentServicesSlide = parseInt(this.getAttribute('data-slide'));
+                updateServicesCarousel();
+            });
+        });
+
+        // Touch swipe for services carousel
+        let servicesStartX = 0;
+        servicesTrack.addEventListener('touchstart', e => { servicesStartX = e.touches[0].clientX; }, { passive: true });
+        servicesTrack.addEventListener('touchend', e => {
+            const diff = servicesStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) diff > 0 ? nextServicesSlide() : prevServicesSlide();
+        });
+
+        setInterval(nextServicesSlide, 5000);
+
+        // ── Testimonials Carousel ──
+        let currentTestimonialSlide = 0;
+        const testimonialSlides = document.querySelectorAll('.carousel-slide');
+        const testimonialDots   = document.querySelectorAll('.carousel-dot');
+        const testimonialTrack  = document.getElementById('testimonialCarousel');
+
+        function updateTestimonialCarousel() {
+            testimonialTrack.style.transform = `translateX(-${currentTestimonialSlide * 100}%)`;
+            testimonialDots.forEach((dot, i) => dot.classList.toggle('active', i === currentTestimonialSlide));
+        }
+
+        testimonialDots.forEach(dot => {
+            dot.addEventListener('click', function () {
+                currentTestimonialSlide = parseInt(this.getAttribute('data-slide'));
+                updateTestimonialCarousel();
+            });
+        });
+
+        // Touch swipe for testimonial carousel
+        let testimonialStartX = 0;
+        testimonialTrack.addEventListener('touchstart', e => { testimonialStartX = e.touches[0].clientX; }, { passive: true });
+        testimonialTrack.addEventListener('touchend', e => {
+            const diff = testimonialStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    currentTestimonialSlide = (currentTestimonialSlide + 1) % testimonialSlides.length;
+                } else {
+                    currentTestimonialSlide = (currentTestimonialSlide - 1 + testimonialSlides.length) % testimonialSlides.length;
+                }
+                updateTestimonialCarousel();
             }
-          }
+        });
 
-          a3d.style.transform = `rotateY(${angle}deg)`;
-          animationId = requestAnimationFrame(animate);
-        }
+        setInterval(() => {
+            currentTestimonialSlide = (currentTestimonialSlide + 1) % testimonialSlides.length;
+            updateTestimonialCarousel();
+        }, 6000);
 
-        // Iniciar animación
-        animationId = requestAnimationFrame(animate);
-
-        // Obtener posición X del evento (mouse o touch)
-        function getX(e) {
-          return e.touches ? e.touches[0].clientX : e.clientX;
-        }
-
-        // Inicio del arrastre
-        function startDrag(e) {
-          isDragging = true;
-          wrapper.classList.add('dragging');
-          lastX = getX(e);
-          lastTime = Date.now();
-          dragVelocity = 0;
-        }
-
-        // Movimiento del arrastre
-        function onDrag(e) {
-          if (!isDragging) return;
-          e.preventDefault();
-          
-          const currentX = getX(e);
-          const deltaX = currentX - lastX;
-          const now = Date.now();
-          const deltaTime = now - lastTime;
-
-          // Calcular velocidad del arrastre
-          if (deltaTime > 0) {
-            dragVelocity = (deltaX * sensitivity) / (deltaTime / 1000);
-          }
-
-          // Aplicar rotación
-          angle += deltaX * sensitivity;
-          
-          lastX = currentX;
-          lastTime = now;
-        }
-
-        // Fin del arrastre
-        function endDrag() {
-          if (!isDragging) return;
-          isDragging = false;
-          wrapper.classList.remove('dragging');
-          
-          // El dragVelocity ya está calculado y se aplicará con fricción en animate()
-        }
-
-        // Event listeners para mouse
-        wrapper.addEventListener('mousedown', startDrag);
-        window.addEventListener('mousemove', onDrag);
-        window.addEventListener('mouseup', endDrag);
-
-        // Event listeners para touch
-        wrapper.addEventListener('touchstart', startDrag, { passive: true });
-        wrapper.addEventListener('touchmove', onDrag, { passive: false });
-        wrapper.addEventListener('touchend', endDrag);
-        wrapper.addEventListener('touchcancel', endDrag);
-
-        // Prevenir comportamiento por defecto en el arrastre
-        wrapper.addEventListener('dragstart', e => e.preventDefault());
-      });
-    });
-  </script>
-
+        // ── Form ──
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Gracias por tu consulta. Nos pondremos en contacto contigo pronto.');
+            this.reset();
+        });
+    </script>
 </body>
 </html>
